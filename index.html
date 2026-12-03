@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台灣獨立音樂人 · 大陸巡演蹤跡</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="header-title-group">
+          <p class="eyebrow">INDIE LIVE TRACKER</p>
+          <h1>台灣獨立音樂人 · 大陸巡演蹤跡</h1>
+          <p class="subtitle">即時彙整巡演日程、城市場館與票務動態</p>
+        </div>
+        <div class="header-meta">
+          <span id="data-source-badge" class="source-badge source-badge--loading">載入資料中…</span>
+          <button id="refresh-btn" class="refresh-btn" type="button" title="重新載入資料">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <polyline points="1 20 1 14 7 14"></polyline>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+            </svg>
+            <span>重新整理</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section class="filter-bar" aria-label="演出篩選工具列">
+        <div class="filter-controls">
+          <div class="control-group control-group--search">
+            <label for="search-input">關鍵字搜尋</label>
+            <div class="search-input-wrap">
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                id="search-input"
+                type="search"
+                placeholder="搜尋樂團、巡演名稱或 Livehouse 場地…"
+                autocomplete="off"
+              />
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label for="artist-filter">按樂團篩選</label>
+            <select id="artist-filter">
+              <option value="">全部樂團 / 音樂人</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="city-filter">按城市篩選</label>
+            <select id="city-filter">
+              <option value="">全部城市</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-summary">
+          <span id="result-count" class="result-count">載入中…</span>
+          <button id="reset-filters-btn" class="reset-btn" type="button" hidden>清除篩選條件</button>
+        </div>
+      </section>
+
+      <section id="shows-container" class="shows-grid" aria-live="polite">
+        <!-- 演出卡片將由 app.js 動態渲染 -->
+      </section>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <p class="empty-state__title">找不到符合條件的演出</p>
+        <p class="empty-state__desc">請嘗試調整搜尋關鍵字或篩選條件。</p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p>資料同步自公開巡演紀錄表單；演出資訊以主辦方與官方票務平台公告為準。</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
